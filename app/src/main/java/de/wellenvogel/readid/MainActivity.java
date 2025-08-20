@@ -1,11 +1,14 @@
 package de.wellenvogel.readid;
 
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Environment;
 import android.os.StatFs;
+import android.os.storage.StorageManager;
+import android.os.storage.StorageVolume;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -40,6 +43,9 @@ public class MainActivity extends AppCompatActivity {
             if (Environment.isExternalStorageRemovable(f)) {
                 rs.append(" REMOVABLE");
             }
+            if (Environment.isExternalStorageEmulated(f)){
+                rs.append(" EMULATED");
+            }
         }
         rs.append("\n");
         rs.append("FILE ");
@@ -49,6 +55,17 @@ public class MainActivity extends AppCompatActivity {
         rs.append("STAT ");
         rs.append(stat.getAvailableBytes()/1024).append("kb/");
         rs.append(stat.getTotalBytes()/1024).append("kb\n");
+        StorageManager manager=getSystemService(StorageManager.class);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                StorageVolume sv=manager.getStorageVolume(f);
+                if (sv != null)
+                rs.append("SV ").append(sv.getDescription(this));
+            } catch (Throwable e) {
+                rs.append("SV: exception ").append(e);
+            }
+            rs.append("\n");
+        }
     }
     private void tryWrite(File f,StringBuilder rs){
         try{
