@@ -16,13 +16,12 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
-
-        <Button
-            android:id="@+id/runButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Run" />
-
+        <LinearLayout
+            android:id="@+id/btlist"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        </LinearLayout>
         <TextView
             android:id="@+id/textView"
             android:layout_width="match_parent"
