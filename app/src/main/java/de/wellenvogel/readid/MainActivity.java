@@ -17,7 +17,8 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
 
     private static final TestAction[] actions={
-            new FsAction()
+            new FsAction(),
+            new BatAction()
     };
 
     @Override
