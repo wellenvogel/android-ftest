@@ -20,5 +20,12 @@ public class BatAction extends TestAction{
         else{
             result.append("BAT no present info");
         }
+        result.append("\n");
+        result.append("LEVEL ").append(batteryStatus.getIntExtra(BatteryManager.EXTRA_LEVEL,-1));
+        result.append(" / ").append(batteryStatus.getIntExtra(BatteryManager.EXTRA_SCALE,-1));
+        result.append('\n');
+        result.append("STATUS ").append(batteryStatus.getIntExtra(BatteryManager.EXTRA_STATUS,-1)).append('\n');
+        result.append("PLUGGED ").append(batteryStatus.getIntExtra(BatteryManager.EXTRA_PLUGGED,-1)).append('\n');
+
     }
 }

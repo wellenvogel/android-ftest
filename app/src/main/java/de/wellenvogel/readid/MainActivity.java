@@ -42,6 +42,7 @@ public class MainActivity extends AppCompatActivity {
             btnTag.setText(action.title);
             btnTag.setOnClickListener(v -> {
                 StringBuilder rs=new StringBuilder();
+                rs.append("****").append(action.title).append("****\n");
                 action.action(this,rs);
                 result.setText(rs.toString());
             });
